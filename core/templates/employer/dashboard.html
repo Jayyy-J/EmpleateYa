@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employer Dashboard</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+<body>
+    <div class="container">
+        <h2>Employer Dashboard</h2>
+        <a href="{% url 'create_vacancy' %}" class="btn btn-primary mb-3">Create Vacancy</a>
+
+        <h3>Your Vacancies</h3>
+        <ul class="list-group mb-3">
+            {% for vacante in vacantes %}
+                <li class="list-group-item">{{ vacante.titulo }} - {{ vacante.salario }}</li>
+            {% endfor %}
+        </ul>
+
+        <h3>Verified Workers</h3>
+        <ul class="list-group">
+            {% for trabajador in trabajadores %}
+                <li class="list-group-item">
+                    {{ trabajador.user.username }} - {{ trabajador.categoria_laboral }}
+                    {% if vacantes %}
+                    <form action="{% url 'hire_worker' trabajador_id=trabajador.pk %}" method="post" style="display: inline;">
+                        {% csrf_token %}
+                        <select name="vacante_id" class="form-control-sm">
+                            {% for vacante in vacantes %}
+                                <option value="{{ vacante.pk }}">{{ vacante.titulo }}</option>
+                            {% endfor %}
+                        </select>
+                        <button type="submit" class="btn btn-success btn-sm">Hire</button>
+                    </form>
+                    {% endif %}
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+</body>
+</html>

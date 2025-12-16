@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Worker Profile</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+<body>
+    <div class="container">
+        <h2>Worker Profile</h2>
+        <p><strong>Username:</strong> {{ trabajador.user.username }}</p>
+        <p><strong>Cédula:</strong> {{ trabajador.cedula }}</p>
+        <p><strong>Categoría Laboral:</strong> {{ trabajador.categoria_laboral }}</p>
+        <p><strong>Estado:</strong> {{ trabajador.estado }}</p>
+
+        <h3>Payment History</h3>
+        <ul class="list-group">
+            {% for pago in pagos %}
+                <li class="list-group-item">
+                    {{ pago.contratacion.vacante.titulo }} - {{ pago.fecha_pago }} - {{ pago.estado }}
+                </li>
+            {% endfor %}
+        </ul>
+        <a href="{% url 'logout' %}" class="btn btn-danger mt-3">Logout</a>
+    </div>
+</body>
+</html>
